@@ -1,0 +1,164 @@
+<!-- pagination.html -->
+<html>
+<head>
+<title>Pagination</title>
+<style>
+
+table{width: 25%; border: 1px solid #333}
+
+table td{border: 1px solid #333}
+
+table td{border: 1px solid #333}
+
+.page-nav{background-color: yellow;margin: width: 25%; display: flex;
+flex-wrap: wrap; justify-content: center}
+
+.page-nav button{background-color: #333; color: #FFF}
+
+.page-nav button:hover{background-color: rgb(119, 16, 16); color: #fff;
+cursor: pointer;}
+
+</style>
+</head>
+<body>
+<h2> Kode Azure 3 </h2>
+<table id="table">
+<thead>
+<tr>
+<th>No</th>
+<th>Nama Komponen</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product 1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product 2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product 3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product 4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product 5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product 6</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product 7</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product 8</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product 9</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product 10</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Product 11</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+<script>
+
+const table = document.getElementById('table');
+const rows = table.querySelectorAll('tbody tr');
+
+const rowsPerPage = 5;
+let currentPage = 1;
+
+const pageNav = document.createElement('div');
+pageNav.classList.add('page-nav');
+table.parentNode.insertBefore(pageNav, table.nextSibling);
+
+function showPage(page){
+
+currentPage = page;
+
+const startIndex = (page - 1) * rowsPerPage;
+const endIndex = startIndex + rowsPerPage;
+
+// hide all row
+for(let i = 0; i < rows.length; i++){
+rows[i].style.display = "none";
+}
+
+for(let i = startIndex; i < endIndex; i++){
+if(rows[i]){
+rows[i].style.display = "table-row";
+}
+}
+
+const buttons = document.querySelectorAll('.page-nav button');
+for(let i = 0; i < buttons.length; i++){
+buttons[i].classList.remove("current-page");
+}
+
+if(rows.length > 0){
+document.querySelector(`.page-nav button:nth-child(${page})`).classList.add("current-page");
+}
+
+}
+
+// Function to create the page buttons
+const createPageButtons = () => {
+
+// calculate the total number of pages
+const pages = Math.ceil(rows.length / rowsPerPage);
+
+for(let i = 1; i <= pages; i++){
+
+const button = document.createElement('button');
+
+button.textContent = i;
+
+if(i === 1){
+button.classList.add("current-page");
+}
+
+button.addEventListener('click', () => {
+showPage(i);
+});
+
+pageNav.appendChild(button);
+}
+
+}
+
+createPageButtons();
+
+showPage(1);
+
+</script>
+</body>
+</html> 
